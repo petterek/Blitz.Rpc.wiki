@@ -1,0 +1,15 @@
+If you need another way of providing url's for your services you can replace the UrlProvider by implementing the 
+```csharp
+public interface IUrlProvider
+{
+   string GetEndpoint(RpcMethodInfo invokeInfo);
+}
+```
+
+Then you can inject it in the setup
+```csharp
+serviceCollection.ConfigureHttpApiClient(conf => {
+  conf.SetUrlProvider(new YourUrlProvider)
+  conf.AddClientFor<Contract.IServiceOne>("http://localhost:5000/");
+  });
+```
